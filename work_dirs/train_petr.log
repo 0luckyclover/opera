@@ -1,0 +1,2291 @@
+/home/zbh/miniconda3/envs/PETR/lib/python3.8/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+/home/zbh/miniconda3/envs/PETR/lib/python3.8/site-packages/mmdet/utils/setup_env.py:38: UserWarning: Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+  warnings.warn(
+/home/zbh/miniconda3/envs/PETR/lib/python3.8/site-packages/mmdet/utils/setup_env.py:48: UserWarning: Setting MKL_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+  warnings.warn(
+2026-03-20 11:01:45,034 - mmdet - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: linux
+Python: 3.8.20 (default, Oct  3 2024, 15:24:27) [GCC 11.2.0]
+CUDA available: True
+GPU 0,1,2,3: NVIDIA RTX A6000
+CUDA_HOME: /usr
+NVCC: Cuda compilation tools, release 12.0, V12.0.140
+GCC: gcc (Ubuntu 12.3.0-17ubuntu1) 12.3.0
+PyTorch: 1.13.1+cu117
+PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201402
+  - Intel(R) Math Kernel Library Version 2020.0.0 Product Build 20191122 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v2.6.0 (Git Hash 52b5f107dd9cf10910aaa19cb47f3abf9b349815)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.7
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86
+  - CuDNN 8.5
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.7, CUDNN_VERSION=8.5.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -fabi-version=11 -Wno-deprecated -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DEDGE_PROFILER_USE_KINETO -O2 -fPIC -Wno-narrowing -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wunused-local-typedefs -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-error=deprecated-declarations -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=redundant-decls -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=1.13.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+TorchVision: 0.14.1+cu117
+OpenCV: 4.13.0
+MMCV: 1.7.2
+MMCV Compiler: GCC 9.3
+MMCV CUDA Compiler: 11.7
+MMDetection: 2.28.2+91d0265
+------------------------------------------------------------
+
+2026-03-20 11:01:46,336 - mmdet - INFO - Distributed training: False
+2026-03-20 11:01:47,666 - mmdet - INFO - Config:
+dataset_type = 'opera.CocoPoseDataset'
+data_root = '/media/D/datasets/coco/'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+train_pipeline = [
+    dict(type='mmdet.LoadImageFromFile', to_float32=True),
+    dict(
+        type='opera.LoadAnnotations',
+        with_bbox=True,
+        with_keypoint=True,
+        with_area=True),
+    dict(
+        type='mmdet.PhotoMetricDistortion',
+        brightness_delta=32,
+        contrast_range=(0.5, 1.5),
+        saturation_range=(0.5, 1.5),
+        hue_delta=18),
+    dict(
+        type='opera.KeypointRandomAffine',
+        max_rotate_degree=30.0,
+        max_translate_ratio=0.0,
+        scaling_ratio_range=(1.0, 1.0),
+        max_shear_degree=0.0,
+        border_val=[103.53, 116.28, 123.675]),
+    dict(type='opera.RandomFlip', flip_ratio=0.5),
+    dict(
+        type='mmdet.AutoAugment',
+        policies=[[{
+            'type': 'opera.Resize',
+            'img_scale': [(400, 1400), (1400, 1400)],
+            'multiscale_mode': 'range',
+            'keep_ratio': True
+        }],
+                  [{
+                      'type': 'opera.Resize',
+                      'img_scale': [(400, 4200), (500, 4200), (600, 4200)],
+                      'multiscale_mode': 'value',
+                      'keep_ratio': True
+                  }, {
+                      'type': 'opera.RandomCrop',
+                      'crop_type': 'absolute_range',
+                      'crop_size': (384, 600),
+                      'allow_negative_crop': True
+                  }, {
+                      'type': 'opera.Resize',
+                      'img_scale': [(400, 1400), (1400, 1400)],
+                      'multiscale_mode': 'range',
+                      'override': True,
+                      'keep_ratio': True
+                  }]]),
+    dict(
+        type='mmdet.Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='mmdet.Pad', size_divisor=1),
+    dict(
+        type='opera.DefaultFormatBundle',
+        extra_keys=['gt_keypoints', 'gt_areas']),
+    dict(
+        type='mmdet.Collect',
+        keys=['img', 'gt_bboxes', 'gt_labels', 'gt_keypoints', 'gt_areas'])
+]
+test_pipeline = [
+    dict(type='mmdet.LoadImageFromFile'),
+    dict(
+        type='mmdet.MultiScaleFlipAug',
+        img_scale=(1333, 800),
+        flip=False,
+        transforms=[
+            dict(type='mmdet.Resize', keep_ratio=True),
+            dict(type='mmdet.RandomFlip'),
+            dict(
+                type='mmdet.Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='mmdet.Pad', size_divisor=1),
+            dict(type='mmdet.ImageToTensor', keys=['img']),
+            dict(type='mmdet.Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=2,
+    workers_per_gpu=2,
+    train=dict(
+        type='opera.CocoPoseDataset',
+        ann_file=
+        '/media/D/datasets/coco/annotations/person_keypoints_train2017.json',
+        img_prefix='/media/D/datasets/coco/images/train2017/',
+        pipeline=[
+            dict(type='mmdet.LoadImageFromFile', to_float32=True),
+            dict(
+                type='opera.LoadAnnotations',
+                with_bbox=True,
+                with_keypoint=True,
+                with_area=True),
+            dict(
+                type='mmdet.PhotoMetricDistortion',
+                brightness_delta=32,
+                contrast_range=(0.5, 1.5),
+                saturation_range=(0.5, 1.5),
+                hue_delta=18),
+            dict(
+                type='opera.KeypointRandomAffine',
+                max_rotate_degree=30.0,
+                max_translate_ratio=0.0,
+                scaling_ratio_range=(1.0, 1.0),
+                max_shear_degree=0.0,
+                border_val=[103.53, 116.28, 123.675]),
+            dict(type='opera.RandomFlip', flip_ratio=0.5),
+            dict(
+                type='mmdet.AutoAugment',
+                policies=[[{
+                    'type': 'opera.Resize',
+                    'img_scale': [(400, 1400), (1400, 1400)],
+                    'multiscale_mode': 'range',
+                    'keep_ratio': True
+                }],
+                          [{
+                              'type': 'opera.Resize',
+                              'img_scale': [(400, 4200), (500, 4200),
+                                            (600, 4200)],
+                              'multiscale_mode': 'value',
+                              'keep_ratio': True
+                          }, {
+                              'type': 'opera.RandomCrop',
+                              'crop_type': 'absolute_range',
+                              'crop_size': (384, 600),
+                              'allow_negative_crop': True
+                          }, {
+                              'type': 'opera.Resize',
+                              'img_scale': [(400, 1400), (1400, 1400)],
+                              'multiscale_mode': 'range',
+                              'override': True,
+                              'keep_ratio': True
+                          }]]),
+            dict(
+                type='mmdet.Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='mmdet.Pad', size_divisor=1),
+            dict(
+                type='opera.DefaultFormatBundle',
+                extra_keys=['gt_keypoints', 'gt_areas']),
+            dict(
+                type='mmdet.Collect',
+                keys=[
+                    'img', 'gt_bboxes', 'gt_labels', 'gt_keypoints', 'gt_areas'
+                ])
+        ]),
+    val=dict(
+        type='opera.CocoPoseDataset',
+        ann_file=
+        '/media/D/datasets/coco/annotations/person_keypoints_val2017.json',
+        img_prefix='/media/D/datasets/coco/images/val2017/',
+        pipeline=[
+            dict(type='mmdet.LoadImageFromFile'),
+            dict(
+                type='mmdet.MultiScaleFlipAug',
+                img_scale=(1333, 800),
+                flip=False,
+                transforms=[
+                    dict(type='mmdet.Resize', keep_ratio=True),
+                    dict(type='mmdet.RandomFlip'),
+                    dict(
+                        type='mmdet.Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='mmdet.Pad', size_divisor=1),
+                    dict(type='mmdet.ImageToTensor', keys=['img']),
+                    dict(type='mmdet.Collect', keys=['img'])
+                ])
+        ]),
+    test=dict(
+        type='opera.CocoPoseDataset',
+        ann_file=
+        '/media/D/datasets/coco/annotations/person_keypoints_val2017.json',
+        img_prefix='/media/D/datasets/coco/images/val2017/',
+        pipeline=[
+            dict(type='mmdet.LoadImageFromFile'),
+            dict(
+                type='mmdet.MultiScaleFlipAug',
+                img_scale=(1333, 800),
+                flip=False,
+                transforms=[
+                    dict(type='mmdet.Resize', keep_ratio=True),
+                    dict(type='mmdet.RandomFlip'),
+                    dict(
+                        type='mmdet.Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='mmdet.Pad', size_divisor=1),
+                    dict(type='mmdet.ImageToTensor', keys=['img']),
+                    dict(type='mmdet.Collect', keys=['img'])
+                ])
+        ]))
+evaluation = dict(interval=1, metric='keypoints')
+checkpoint_config = dict(interval=1, max_keep_ckpts=20)
+log_config = dict(interval=50, hooks=[dict(type='TextLoggerHook')])
+custom_hooks = [dict(type='NumClassCheckHook')]
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+opencv_num_threads = 0
+mp_start_method = 'fork'
+auto_scale_lr = dict(enable=False, base_batch_size=16)
+model = dict(
+    type='opera.PETR',
+    backbone=dict(
+        type='mmdet.ResNet',
+        depth=50,
+        num_stages=4,
+        out_indices=(1, 2, 3),
+        frozen_stages=1,
+        norm_cfg=dict(type='BN', requires_grad=False),
+        norm_eval=True,
+        style='pytorch',
+        init_cfg=dict(type='Pretrained', checkpoint='torchvision://resnet50')),
+    neck=dict(
+        type='mmdet.ChannelMapper',
+        in_channels=[512, 1024, 2048],
+        kernel_size=1,
+        out_channels=256,
+        act_cfg=None,
+        norm_cfg=dict(type='GN', num_groups=32),
+        num_outs=4),
+    bbox_head=dict(
+        type='opera.PETRHead',
+        num_query=300,
+        num_classes=1,
+        in_channels=2048,
+        sync_cls_avg_factor=True,
+        with_kpt_refine=True,
+        as_two_stage=True,
+        transformer=dict(
+            type='opera.PETRTransformer',
+            encoder=dict(
+                type='mmcv.DetrTransformerEncoder',
+                num_layers=6,
+                transformerlayers=dict(
+                    type='mmcv.BaseTransformerLayer',
+                    attn_cfgs=dict(
+                        type='mmcv.MultiScaleDeformableAttention',
+                        embed_dims=256),
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'ffn', 'norm'))),
+            decoder=dict(
+                type='opera.PetrTransformerDecoder',
+                num_layers=3,
+                return_intermediate=True,
+                transformerlayers=dict(
+                    type='mmcv.DetrTransformerDecoderLayer',
+                    attn_cfgs=[
+                        dict(
+                            type='mmcv.MultiheadAttention',
+                            embed_dims=256,
+                            num_heads=8,
+                            dropout=0.1),
+                        dict(
+                            type='opera.MultiScaleDeformablePoseAttention',
+                            embed_dims=256)
+                    ],
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'cross_attn', 'norm',
+                                     'ffn', 'norm'))),
+            hm_encoder=dict(
+                type='mmcv.DetrTransformerEncoder',
+                num_layers=1,
+                transformerlayers=dict(
+                    type='mmcv.BaseTransformerLayer',
+                    attn_cfgs=dict(
+                        type='mmcv.MultiScaleDeformableAttention',
+                        embed_dims=256,
+                        num_levels=1),
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'ffn', 'norm'))),
+            refine_decoder=dict(
+                type='mmcv.DeformableDetrTransformerDecoder',
+                num_layers=2,
+                return_intermediate=True,
+                transformerlayers=dict(
+                    type='mmcv.DetrTransformerDecoderLayer',
+                    attn_cfgs=[
+                        dict(
+                            type='mmcv.MultiheadAttention',
+                            embed_dims=256,
+                            num_heads=8,
+                            dropout=0.1),
+                        dict(
+                            type='mmcv.MultiScaleDeformableAttention',
+                            embed_dims=256,
+                            im2col_step=128)
+                    ],
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'cross_attn', 'norm',
+                                     'ffn', 'norm')))),
+        positional_encoding=dict(
+            type='mmcv.SinePositionalEncoding',
+            num_feats=128,
+            normalize=True,
+            offset=-0.5),
+        loss_cls=dict(
+            type='mmdet.FocalLoss',
+            use_sigmoid=True,
+            gamma=2.0,
+            alpha=0.25,
+            loss_weight=2.0),
+        loss_kpt=dict(type='mmdet.L1Loss', loss_weight=70.0),
+        loss_kpt_rpn=dict(type='mmdet.L1Loss', loss_weight=70.0),
+        loss_oks=dict(type='opera.OKSLoss', loss_weight=2.0),
+        loss_hm=dict(type='opera.CenterFocalLoss', loss_weight=4.0),
+        loss_kpt_refine=dict(type='mmdet.L1Loss', loss_weight=80.0),
+        loss_oks_refine=dict(type='opera.OKSLoss', loss_weight=3.0)),
+    train_cfg=dict(
+        assigner=dict(
+            type='opera.PoseHungarianAssigner',
+            cls_cost=dict(type='mmdet.FocalLossCost', weight=2.0),
+            kpt_cost=dict(type='opera.KptL1Cost', weight=70.0),
+            oks_cost=dict(type='opera.OksCost', weight=7.0))),
+    test_cfg=dict(max_per_img=100))
+optimizer = dict(
+    type='AdamW',
+    lr=0.0002,
+    weight_decay=0.0001,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            backbone=dict(lr_mult=0.1),
+            sampling_offsets=dict(lr_mult=0.1),
+            reference_points=dict(lr_mult=0.1))))
+optimizer_config = dict(grad_clip=dict(max_norm=0.1, norm_type=2))
+lr_config = dict(policy='step', step=[80])
+runner = dict(type='EpochBasedRunner', max_epochs=100)
+work_dir = 'work_dirs/petr_r50_16x2_100e_coco'
+auto_resume = False
+gpu_ids = [0]
+
+2026-03-20 11:01:47,666 - mmdet - INFO - Set random seed to 1847796690, deterministic: False
+2026-03-20 11:01:48,049 - mmcv - INFO - initialize ResNet with init_cfg {'type': 'Pretrained', 'checkpoint': 'torchvision://resnet50'}
+2026-03-20 11:01:48,049 - mmcv - INFO - load model from: torchvision://resnet50
+2026-03-20 11:01:48,049 - mmcv - INFO - load checkpoint from torchvision path: torchvision://resnet50
+Downloading: "https://download.pytorch.org/models/resnet50-0676ba61.pth" to /home/zbh/.cache/torch/hub/checkpoints/resnet50-0676ba61.pth
+  0%|          | 0.00/97.8M [00:00<?, ?B/s]  0%|          | 64.0k/97.8M [00:00<02:38, 645kB/s]  0%|          | 208k/97.8M [00:00<01:33, 1.09MB/s]  1%|          | 536k/97.8M [00:00<00:48, 2.09MB/s]  1%|▏         | 1.23M/97.8M [00:00<00:24, 4.18MB/s]  2%|▏         | 1.91M/97.8M [00:00<00:19, 5.23MB/s]  3%|▎         | 2.61M/97.8M [00:00<00:16, 5.89MB/s]  3%|▎         | 3.30M/97.8M [00:00<00:15, 6.30MB/s]  4%|▍         | 3.98M/97.8M [00:00<00:14, 6.58MB/s]  5%|▍         | 4.67M/97.8M [00:00<00:14, 6.76MB/s]  5%|▌         | 5.36M/97.8M [00:01<00:14, 6.89MB/s]  6%|▌         | 6.05M/97.8M [00:01<00:13, 6.97MB/s]  7%|▋         | 6.74M/97.8M [00:01<00:13, 7.04MB/s]  8%|▊         | 7.42M/97.8M [00:01<00:13, 7.07MB/s]  8%|▊         | 8.11M/97.8M [00:01<00:13, 7.09MB/s]  9%|▉         | 8.80M/97.8M [00:01<00:13, 7.10MB/s] 10%|▉         | 9.50M/97.8M [00:01<00:12, 7.12MB/s] 10%|█         | 10.2M/97.8M [00:01<00:12, 7.13MB/s] 11%|█         | 10.9M/97.8M [00:01<00:12, 7.13MB/s] 12%|█▏        | 11.6M/97.8M [00:01<00:12, 7.18MB/s] 13%|█▎        | 12.3M/97.8M [00:02<00:12, 7.17MB/s] 13%|█▎        | 12.9M/97.8M [00:02<00:12, 7.18MB/s] 14%|█▍        | 13.6M/97.8M [00:02<00:12, 7.15MB/s] 15%|█▍        | 14.3M/97.8M [00:02<00:12, 7.14MB/s] 15%|█▌        | 15.0M/97.8M [00:02<00:12, 7.14MB/s] 16%|█▌        | 15.7M/97.8M [00:02<00:12, 7.14MB/s] 17%|█▋        | 16.4M/97.8M [00:02<00:11, 7.16MB/s] 17%|█▋        | 17.1M/97.8M [00:02<00:11, 7.16MB/s] 18%|█▊        | 17.8M/97.8M [00:02<00:11, 7.17MB/s] 19%|█▉        | 18.5M/97.8M [00:02<00:11, 7.16MB/s] 20%|█▉        | 19.1M/97.8M [00:03<00:11, 7.16MB/s] 20%|██        | 19.8M/97.8M [00:03<00:11, 7.15MB/s] 21%|██        | 20.5M/97.8M [00:03<00:11, 7.15MB/s] 22%|██▏       | 21.2M/97.8M [00:03<00:11, 7.14MB/s] 22%|██▏       | 21.9M/97.8M [00:03<00:11, 7.16MB/s] 23%|██▎       | 22.6M/97.8M [00:03<00:11, 7.15MB/s] 24%|██▍       | 23.3M/97.8M [00:03<00:10, 7.17MB/s] 25%|██▍       | 24.0M/97.8M [00:03<00:10, 7.16MB/s] 25%|██▌       | 24.6M/97.8M [00:03<00:10, 7.13MB/s] 26%|██▌       | 25.4M/97.8M [00:03<00:10, 7.17MB/s] 27%|██▋       | 26.0M/97.8M [00:04<00:10, 7.18MB/s] 27%|██▋       | 26.7M/97.8M [00:04<00:10, 7.16MB/s] 28%|██▊       | 27.4M/97.8M [00:04<00:10, 7.18MB/s] 29%|██▊       | 28.1M/97.8M [00:04<00:10, 7.17MB/s] 29%|██▉       | 28.8M/97.8M [00:04<00:10, 7.16MB/s] 30%|███       | 29.5M/97.8M [00:04<00:10, 7.13MB/s] 31%|███       | 30.2M/97.8M [00:04<00:10, 7.00MB/s] 32%|███▏      | 30.9M/97.8M [00:04<00:09, 7.17MB/s] 32%|███▏      | 31.6M/97.8M [00:04<00:09, 7.18MB/s] 33%|███▎      | 32.3M/97.8M [00:04<00:09, 7.17MB/s] 34%|███▎      | 33.0M/97.8M [00:05<00:09, 7.18MB/s] 34%|███▍      | 33.6M/97.8M [00:05<00:09, 7.17MB/s] 35%|███▌      | 34.3M/97.8M [00:05<00:09, 7.16MB/s] 36%|███▌      | 35.0M/97.8M [00:05<00:09, 7.16MB/s] 37%|███▋      | 35.7M/97.8M [00:05<00:09, 7.17MB/s] 37%|███▋      | 36.4M/97.8M [00:05<00:08, 7.16MB/s] 38%|███▊      | 37.1M/97.8M [00:05<00:08, 7.15MB/s] 39%|███▊      | 37.8M/97.8M [00:05<00:08, 7.17MB/s] 39%|███▉      | 38.5M/97.8M [00:05<00:08, 7.17MB/s] 40%|████      | 39.2M/97.8M [00:05<00:08, 7.17MB/s] 41%|████      | 39.9M/97.8M [00:06<00:08, 7.18MB/s] 41%|████▏     | 40.5M/97.8M [00:06<00:08, 7.15MB/s] 42%|████▏     | 41.2M/97.8M [00:06<00:08, 7.13MB/s] 43%|████▎     | 41.9M/97.8M [00:06<00:08, 7.15MB/s] 44%|████▎     | 42.6M/97.8M [00:06<00:08, 7.15MB/s] 44%|████▍     | 43.3M/97.8M [00:06<00:07, 7.15MB/s] 45%|████▍     | 44.0M/97.8M [00:06<00:07, 7.15MB/s] 46%|████▌     | 44.7M/97.8M [00:06<00:07, 7.15MB/s] 46%|████▋     | 45.4M/97.8M [00:06<00:07, 7.15MB/s] 47%|████▋     | 46.1M/97.8M [00:06<00:07, 7.17MB/s] 48%|████▊     | 46.8M/97.8M [00:07<00:07, 7.17MB/s] 49%|████▊     | 47.4M/97.8M [00:07<00:07, 7.17MB/s] 49%|████▉     | 48.1M/97.8M [00:07<00:07, 7.16MB/s] 50%|████▉     | 48.8M/97.8M [00:07<00:07, 7.15MB/s] 51%|█████     | 49.5M/97.8M [00:07<00:07, 7.17MB/s] 51%|█████▏    | 50.2M/97.8M [00:07<00:06, 7.17MB/s] 52%|█████▏    | 50.9M/97.8M [00:07<00:06, 7.14MB/s] 53%|█████▎    | 51.6M/97.8M [00:07<00:06, 7.16MB/s] 53%|█████▎    | 52.3M/97.8M [00:07<00:06, 7.18MB/s] 54%|█████▍    | 53.0M/97.8M [00:07<00:06, 7.15MB/s] 55%|█████▍    | 53.7M/97.8M [00:08<00:06, 7.19MB/s] 56%|█████▌    | 54.4M/97.8M [00:08<00:06, 7.15MB/s] 56%|█████▋    | 55.1M/97.8M [00:08<00:06, 7.15MB/s] 57%|█████▋    | 55.8M/97.8M [00:08<00:06, 7.15MB/s] 58%|█████▊    | 56.4M/97.8M [00:08<00:06, 7.17MB/s] 58%|█████▊    | 57.1M/97.8M [00:08<00:05, 7.18MB/s] 59%|█████▉    | 57.8M/97.8M [00:08<00:05, 7.17MB/s] 60%|█████▉    | 58.5M/97.8M [00:08<00:05, 7.14MB/s] 61%|██████    | 59.2M/97.8M [00:08<00:05, 7.16MB/s] 61%|██████▏   | 59.9M/97.8M [00:09<00:05, 7.18MB/s] 62%|██████▏   | 60.6M/97.8M [00:09<00:05, 7.17MB/s] 63%|██████▎   | 61.3M/97.8M [00:09<00:05, 7.14MB/s] 63%|██████▎   | 62.0M/97.8M [00:09<00:05, 7.12MB/s] 64%|██████▍   | 62.7M/97.8M [00:09<00:05, 7.15MB/s] 65%|██████▍   | 63.4M/97.8M [00:09<00:05, 7.17MB/s] 66%|██████▌   | 64.0M/97.8M [00:09<00:04, 7.14MB/s] 66%|██████▌   | 64.7M/97.8M [00:09<00:04, 7.16MB/s] 67%|██████▋   | 65.4M/97.8M [00:09<00:04, 7.15MB/s] 68%|██████▊   | 66.1M/97.8M [00:09<00:04, 7.17MB/s] 68%|██████▊   | 66.8M/97.8M [00:10<00:04, 7.16MB/s] 69%|██████▉   | 67.5M/97.8M [00:10<00:04, 7.15MB/s] 70%|██████▉   | 68.2M/97.8M [00:10<00:04, 7.15MB/s] 70%|███████   | 68.9M/97.8M [00:10<00:07, 3.80MB/s] 71%|███████   | 69.5M/97.8M [00:10<00:06, 4.43MB/s] 72%|███████▏  | 70.2M/97.8M [00:10<00:05, 4.96MB/s] 73%|███████▎  | 71.0M/97.8M [00:10<00:05, 5.62MB/s] 73%|███████▎  | 71.6M/97.8M [00:11<00:04, 5.99MB/s] 74%|███████▍  | 72.3M/97.8M [00:11<00:04, 6.29MB/s] 75%|███████▍  | 73.0M/97.8M [00:11<00:03, 6.54MB/s] 75%|███████▌  | 73.7M/97.8M [00:11<00:03, 6.71MB/s] 76%|███████▌  | 74.4M/97.8M [00:11<00:03, 6.85MB/s] 77%|███████▋  | 75.1M/97.8M [00:11<00:03, 6.94MB/s] 78%|███████▊  | 75.8M/97.8M [00:11<00:03, 6.99MB/s] 78%|███████▊  | 76.5M/97.8M [00:11<00:03, 7.04MB/s] 79%|███████▉  | 77.2M/97.8M [00:11<00:03, 7.07MB/s] 80%|███████▉  | 77.9M/97.8M [00:11<00:02, 7.09MB/s] 80%|████████  | 78.5M/97.8M [00:12<00:02, 7.09MB/s] 81%|████████  | 79.2M/97.8M [00:12<00:02, 7.13MB/s] 82%|████████▏ | 79.9M/97.8M [00:12<00:02, 7.15MB/s] 82%|████████▏ | 80.6M/97.8M [00:12<00:02, 7.17MB/s] 83%|████████▎ | 81.3M/97.8M [00:12<00:02, 7.16MB/s] 84%|████████▍ | 82.0M/97.8M [00:12<00:02, 7.14MB/s] 85%|████████▍ | 82.7M/97.8M [00:12<00:02, 7.16MB/s] 85%|████████▌ | 83.4M/97.8M [00:12<00:02, 7.15MB/s] 86%|████████▌ | 84.1M/97.8M [00:12<00:02, 7.17MB/s] 87%|████████▋ | 84.8M/97.8M [00:12<00:01, 7.18MB/s] 87%|████████▋ | 85.4M/97.8M [00:13<00:01, 7.17MB/s] 88%|████████▊ | 86.1M/97.8M [00:13<00:01, 7.16MB/s] 89%|████████▉ | 86.8M/97.8M [00:13<00:01, 7.13MB/s] 90%|████████▉ | 87.5M/97.8M [00:13<00:01, 7.16MB/s] 90%|█████████ | 88.2M/97.8M [00:13<00:01, 7.15MB/s] 91%|█████████ | 88.9M/97.8M [00:13<00:01, 7.15MB/s] 92%|█████████▏| 89.6M/97.8M [00:13<00:01, 7.17MB/s] 92%|█████████▏| 90.3M/97.8M [00:13<00:01, 7.16MB/s] 93%|█████████▎| 91.0M/97.8M [00:13<00:00, 7.18MB/s] 94%|█████████▎| 91.6M/97.8M [00:13<00:00, 7.17MB/s] 94%|█████████▍| 92.3M/97.8M [00:14<00:00, 7.17MB/s] 95%|█████████▌| 93.0M/97.8M [00:14<00:00, 7.15MB/s] 96%|█████████▌| 93.7M/97.8M [00:14<00:00, 7.16MB/s] 97%|█████████▋| 94.4M/97.8M [00:14<00:00, 7.16MB/s] 97%|█████████▋| 95.1M/97.8M [00:14<00:00, 7.17MB/s] 98%|█████████▊| 95.8M/97.8M [00:14<00:00, 7.16MB/s] 99%|█████████▊| 96.5M/97.8M [00:14<00:00, 7.15MB/s] 99%|█████████▉| 97.2M/97.8M [00:14<00:00, 7.15MB/s]100%|██████████| 97.8M/97.8M [00:14<00:00, 6.91MB/s]
+2026-03-20 11:02:03,305 - mmcv - WARNING - The model and loaded state dict do not match exactly
+
+unexpected key in source state_dict: fc.weight, fc.bias
+
+2026-03-20 11:02:03,325 - mmcv - INFO - initialize ChannelMapper with init_cfg {'type': 'Xavier', 'layer': 'Conv2d', 'distribution': 'uniform'}
+2026-03-20 11:02:03,463 - mmcv - INFO - 
+backbone.conv1.weight - torch.Size([64, 3, 7, 7]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,463 - mmcv - INFO - 
+backbone.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,463 - mmcv - INFO - 
+backbone.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.conv1.weight - torch.Size([64, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.downsample.0.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.downsample.1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.0.downsample.1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.1.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.2.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,464 - mmcv - INFO - 
+backbone.layer1.2.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer1.2.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer1.2.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer1.2.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer1.2.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer1.2.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer1.2.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer1.2.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.conv1.weight - torch.Size([128, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.downsample.0.weight - torch.Size([512, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.downsample.1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.0.downsample.1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.1.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.1.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.1.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.1.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,465 - mmcv - INFO - 
+backbone.layer2.1.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.1.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.1.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.1.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.1.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.2.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer2.3.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer3.0.conv1.weight - torch.Size([256, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,466 - mmcv - INFO - 
+backbone.layer3.0.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.downsample.0.weight - torch.Size([1024, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.downsample.1.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.0.downsample.1.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.1.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.2.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.2.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.2.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,467 - mmcv - INFO - 
+backbone.layer3.2.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.2.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.2.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.2.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.2.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.2.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.3.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.4.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,468 - mmcv - INFO - 
+backbone.layer3.5.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer3.5.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.conv1.weight - torch.Size([512, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.downsample.0.weight - torch.Size([2048, 1024, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.downsample.1.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.0.downsample.1.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.1.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.1.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.1.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,469 - mmcv - INFO - 
+backbone.layer4.1.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.1.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.1.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.1.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.1.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.1.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+backbone.layer4.2.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from torchvision://resnet50 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.0.conv.weight - torch.Size([256, 512, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.0.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.0.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.1.conv.weight - torch.Size([256, 1024, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.1.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.1.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.2.conv.weight - torch.Size([256, 2048, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.2.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.convs.2.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.extra_convs.0.conv.weight - torch.Size([256, 2048, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.extra_convs.0.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+neck.extra_convs.0.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+bbox_head.transformer.level_embeds - torch.Size([4, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,470 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,471 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,472 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.sampling_offsets.weight - torch.Size([1088, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.sampling_offsets.bias - torch.Size([1088]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.attention_weights.weight - torch.Size([544, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.attention_weights.bias - torch.Size([544]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,473 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.sampling_offsets.weight - torch.Size([1088, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.sampling_offsets.bias - torch.Size([1088]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.attention_weights.weight - torch.Size([544, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.attention_weights.bias - torch.Size([544]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.sampling_offsets.weight - torch.Size([1088, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.sampling_offsets.bias - torch.Size([1088]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.attention_weights.weight - torch.Size([544, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.attention_weights.bias - torch.Size([544]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,474 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.enc_output.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.enc_output.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.enc_output_norm.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.enc_output_norm.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_query_embedding.weight - torch.Size([17, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.sampling_offsets.weight - torch.Size([64, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.sampling_offsets.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.attention_weights.weight - torch.Size([32, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.attention_weights.bias - torch.Size([32]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,475 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.0.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.0.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.1.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.1.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.2.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.2.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.3.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.cls_branches.3.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.kpt_branches.0.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.kpt_branches.0.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.kpt_branches.0.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.kpt_branches.0.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.kpt_branches.0.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.kpt_branches.0.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,476 - mmcv - INFO - 
+bbox_head.kpt_branches.0.6.weight - torch.Size([34, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.0.6.bias - torch.Size([34]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.6.weight - torch.Size([34, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.1.6.bias - torch.Size([34]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.6.weight - torch.Size([34, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.2.6.bias - torch.Size([34]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.6.weight - torch.Size([34, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.kpt_branches.3.6.bias - torch.Size([34]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.query_embedding.weight - torch.Size([300, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.2.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.4.weight - torch.Size([2, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.4.bias - torch.Size([2]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.2.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.4.weight - torch.Size([2, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.4.bias - torch.Size([2]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.fc_hm.weight - torch.Size([17, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:03,477 - mmcv - INFO - 
+bbox_head.fc_hm.bias - torch.Size([17]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-20 11:02:12,860 - mmdet - INFO - Automatic scaling of learning rate (LR) has been disabled.
+2026-03-20 11:02:12,893 - mmdet - INFO - Start running, host: zbh@mirukj, work_dir: /home/zbh/opera/work_dirs/petr_r50_16x2_100e_coco
+2026-03-20 11:02:12,893 - mmdet - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) StepLrUpdaterHook                  
+(NORMAL      ) CheckpointHook                     
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) StepLrUpdaterHook                  
+(NORMAL      ) NumClassCheckHook                  
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) StepLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) OptimizerHook                      
+(NORMAL      ) CheckpointHook                     
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) NumClassCheckHook                  
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+2026-03-20 11:02:12,894 - mmdet - INFO - workflow: [('train', 1)], max: 100 epochs
+2026-03-20 11:02:12,894 - mmdet - INFO - Checkpoints will be saved to /home/zbh/opera/work_dirs/petr_r50_16x2_100e_coco by HardDiskBackend.
+loading annotations into memory...
+Done (t=7.53s)
+creating index...
+index created!
+/home/zbh/miniconda3/envs/PETR/lib/python3.8/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3190.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/zbh/opera/opera/core/keypoint/transforms.py:78: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than tensor.new_tensor(sourceTensor).
+  gaussian = heatmap.new_tensor(gaussian)
+2026-03-20 11:02:40,577 - mmdet - INFO - Epoch [1][50/32058]	lr: 2.000e-04, eta: 20 days, 12:57:23, time: 0.554, data_time: 0.054, memory: 17295, enc_loss_cls: 1.9153, enc_loss_kpt: 4.5597, loss_cls: 1.4179, loss_kpt: 4.9970, loss_oks: 4.3888, d0.loss_cls: 1.2903, d0.loss_kpt: 4.8540, d0.loss_oks: 4.4702, d1.loss_cls: 1.3432, d1.loss_kpt: 4.9439, d1.loss_oks: 4.5110, loss_hm: 19.8187, d0.loss_kpt_refine: 5.7166, d0.loss_oks_refine: 6.6017, d1.loss_kpt_refine: 5.7195, d1.loss_oks_refine: 6.6265, loss: 83.1743, grad_norm: 160.8862
+2026-03-20 11:03:03,247 - mmdet - INFO - Epoch [1][100/32058]	lr: 2.000e-04, eta: 18 days, 16:20:42, time: 0.453, data_time: 0.007, memory: 17295, enc_loss_cls: 1.8636, enc_loss_kpt: 4.2240, loss_cls: 1.3332, loss_kpt: 4.5919, loss_oks: 4.1640, d0.loss_cls: 1.3032, d0.loss_kpt: 4.5896, d0.loss_oks: 4.1705, d1.loss_cls: 1.3776, d1.loss_kpt: 4.5957, d1.loss_oks: 4.0910, loss_hm: 15.8462, d0.loss_kpt_refine: 5.2529, d0.loss_oks_refine: 6.2633, d1.loss_kpt_refine: 5.2536, d1.loss_oks_refine: 6.2727, loss: 75.1931, grad_norm: 71.7504
+2026-03-20 11:03:26,032 - mmdet - INFO - Epoch [1][150/32058]	lr: 2.000e-04, eta: 18 days, 2:08:51, time: 0.456, data_time: 0.007, memory: 17295, enc_loss_cls: 1.8289, enc_loss_kpt: 4.5537, loss_cls: 1.2819, loss_kpt: 5.2444, loss_oks: 5.2950, d0.loss_cls: 1.2863, d0.loss_kpt: 5.2623, d0.loss_oks: 5.3198, d1.loss_cls: 1.2786, d1.loss_kpt: 5.2567, d1.loss_oks: 5.2325, loss_hm: 14.4873, d0.loss_kpt_refine: 5.9925, d0.loss_oks_refine: 7.9297, d1.loss_kpt_refine: 5.9911, d1.loss_oks_refine: 7.9310, loss: 84.1717, grad_norm: 105.5384
+2026-03-20 11:03:49,202 - mmdet - INFO - Epoch [1][200/32058]	lr: 2.000e-04, eta: 17 days, 20:45:49, time: 0.463, data_time: 0.007, memory: 18683, enc_loss_cls: 1.7497, enc_loss_kpt: 3.5311, loss_cls: 1.2179, loss_kpt: 4.7487, loss_oks: 5.3382, d0.loss_cls: 1.1898, d0.loss_kpt: 4.7594, d0.loss_oks: 5.3621, d1.loss_cls: 1.2098, d1.loss_kpt: 4.7473, d1.loss_oks: 5.4020, loss_hm: 13.0993, d0.loss_kpt_refine: 5.4206, d0.loss_oks_refine: 8.0034, d1.loss_kpt_refine: 5.4194, d1.loss_oks_refine: 8.0117, loss: 79.2106, grad_norm: 117.4339
+2026-03-20 11:04:12,125 - mmdet - INFO - Epoch [1][250/32058]	lr: 2.000e-04, eta: 17 days, 16:38:54, time: 0.458, data_time: 0.007, memory: 18683, enc_loss_cls: 1.6470, enc_loss_kpt: 3.2453, loss_cls: 1.2462, loss_kpt: 4.3392, loss_oks: 4.9895, d0.loss_cls: 1.2464, d0.loss_kpt: 4.3376, d0.loss_oks: 4.9676, d1.loss_cls: 1.2453, d1.loss_kpt: 4.3208, d1.loss_oks: 4.9955, loss_hm: 12.7539, d0.loss_kpt_refine: 4.9660, d0.loss_oks_refine: 7.5171, d1.loss_kpt_refine: 4.9703, d1.loss_oks_refine: 7.5392, loss: 74.3268, grad_norm: 187.9783
+2026-03-20 11:04:36,512 - mmdet - INFO - Epoch [1][300/32058]	lr: 2.000e-04, eta: 17 days, 18:14:54, time: 0.488, data_time: 0.007, memory: 18683, enc_loss_cls: 1.5726, enc_loss_kpt: 3.5744, loss_cls: 1.2175, loss_kpt: 4.1450, loss_oks: 4.0599, d0.loss_cls: 1.2287, d0.loss_kpt: 4.1508, d0.loss_oks: 4.0320, d1.loss_cls: 1.2062, d1.loss_kpt: 4.1468, d1.loss_oks: 4.0386, loss_hm: 12.9019, d0.loss_kpt_refine: 4.7371, d0.loss_oks_refine: 6.1021, d1.loss_kpt_refine: 4.7408, d1.loss_oks_refine: 6.1091, loss: 67.9633, grad_norm: 100.6878
+2026-03-20 11:05:00,079 - mmdet - INFO - Epoch [1][350/32058]	lr: 2.000e-04, eta: 17 days, 17:18:17, time: 0.471, data_time: 0.008, memory: 18683, enc_loss_cls: 1.6800, enc_loss_kpt: 3.5300, loss_cls: 1.2436, loss_kpt: 4.3956, loss_oks: 4.8121, d0.loss_cls: 1.2394, d0.loss_kpt: 4.3927, d0.loss_oks: 4.7953, d1.loss_cls: 1.2405, d1.loss_kpt: 4.3918, d1.loss_oks: 4.7858, loss_hm: 13.0287, d0.loss_kpt_refine: 5.0202, d0.loss_oks_refine: 7.2639, d1.loss_kpt_refine: 5.0252, d1.loss_oks_refine: 7.2809, loss: 74.1258, grad_norm: 101.9456
+2026-03-20 11:05:25,052 - mmdet - INFO - Epoch [1][400/32058]	lr: 2.000e-04, eta: 17 days, 19:43:33, time: 0.499, data_time: 0.008, memory: 18683, enc_loss_cls: 1.5448, enc_loss_kpt: 3.8037, loss_cls: 1.1731, loss_kpt: 4.3401, loss_oks: 4.2895, d0.loss_cls: 1.1814, d0.loss_kpt: 4.3325, d0.loss_oks: 4.2664, d1.loss_cls: 1.1841, d1.loss_kpt: 4.3330, d1.loss_oks: 4.2814, loss_hm: 12.3680, d0.loss_kpt_refine: 4.9631, d0.loss_oks_refine: 6.4758, d1.loss_kpt_refine: 4.9682, d1.loss_oks_refine: 6.5294, loss: 70.0347, grad_norm: 97.4948
+2026-03-20 11:05:47,942 - mmdet - INFO - Epoch [1][450/32058]	lr: 2.000e-04, eta: 17 days, 17:28:59, time: 0.458, data_time: 0.007, memory: 18683, enc_loss_cls: 1.4923, enc_loss_kpt: 3.4441, loss_cls: 1.1619, loss_kpt: 3.8643, loss_oks: 3.7605, d0.loss_cls: 1.1596, d0.loss_kpt: 3.8680, d0.loss_oks: 3.7737, d1.loss_cls: 1.1654, d1.loss_kpt: 3.8557, d1.loss_oks: 3.7748, loss_hm: 12.1450, d0.loss_kpt_refine: 4.4133, d0.loss_oks_refine: 5.6519, d1.loss_kpt_refine: 4.4135, d1.loss_oks_refine: 5.6731, loss: 63.6170, grad_norm: 94.9758
+2026-03-20 11:06:12,152 - mmdet - INFO - Epoch [1][500/32058]	lr: 2.000e-04, eta: 17 days, 18:02:24, time: 0.484, data_time: 0.008, memory: 18683, enc_loss_cls: 1.4879, enc_loss_kpt: 3.5736, loss_cls: 1.1923, loss_kpt: 3.8503, loss_oks: 3.3478, d0.loss_cls: 1.2358, d0.loss_kpt: 3.8303, d0.loss_oks: 3.3286, d1.loss_cls: 1.2035, d1.loss_kpt: 3.8461, d1.loss_oks: 3.3225, loss_hm: 12.0213, d0.loss_kpt_refine: 4.3979, d0.loss_oks_refine: 5.0222, d1.loss_kpt_refine: 4.3994, d1.loss_oks_refine: 5.0357, loss: 61.0951, grad_norm: 80.8594
+2026-03-20 11:06:36,180 - mmdet - INFO - Epoch [1][550/32058]	lr: 2.000e-04, eta: 17 days, 18:12:01, time: 0.481, data_time: 0.008, memory: 18683, enc_loss_cls: 1.5137, enc_loss_kpt: 3.4241, loss_cls: 1.1629, loss_kpt: 3.9287, loss_oks: 3.5091, d0.loss_cls: 1.2274, d0.loss_kpt: 3.9210, d0.loss_oks: 3.5402, d1.loss_cls: 1.1738, d1.loss_kpt: 3.9324, d1.loss_oks: 3.5052, loss_hm: 11.5101, d0.loss_kpt_refine: 4.4840, d0.loss_oks_refine: 5.2449, d1.loss_kpt_refine: 4.4840, d1.loss_oks_refine: 5.2507, loss: 61.8122, grad_norm: 81.1187
+2026-03-20 11:06:59,507 - mmdet - INFO - Epoch [1][600/32058]	lr: 2.000e-04, eta: 17 days, 17:17:27, time: 0.467, data_time: 0.008, memory: 18683, enc_loss_cls: 1.5412, enc_loss_kpt: 3.2496, loss_cls: 1.2062, loss_kpt: 4.0384, loss_oks: 3.6775, d0.loss_cls: 1.1901, d0.loss_kpt: 4.0405, d0.loss_oks: 3.6752, d1.loss_cls: 1.2127, d1.loss_kpt: 4.0379, d1.loss_oks: 3.6767, loss_hm: 11.8066, d0.loss_kpt_refine: 4.6110, d0.loss_oks_refine: 5.5007, d1.loss_kpt_refine: 4.6110, d1.loss_oks_refine: 5.5030, loss: 63.5781, grad_norm: 116.1317
+2026-03-20 11:07:23,229 - mmdet - INFO - Epoch [1][650/32058]	lr: 2.000e-04, eta: 17 days, 17:03:46, time: 0.474, data_time: 0.007, memory: 18683, enc_loss_cls: 1.4823, enc_loss_kpt: 3.4855, loss_cls: 1.1417, loss_kpt: 3.8878, loss_oks: 3.3228, d0.loss_cls: 1.2121, d0.loss_kpt: 3.8805, d0.loss_oks: 3.2362, d1.loss_cls: 1.1328, d1.loss_kpt: 3.8887, d1.loss_oks: 3.2588, loss_hm: 11.9431, d0.loss_kpt_refine: 4.4357, d0.loss_oks_refine: 4.9603, d1.loss_kpt_refine: 4.4351, d1.loss_oks_refine: 4.9653, loss: 60.6687, grad_norm: 129.8130
+2026-03-20 11:07:48,085 - mmdet - INFO - Epoch [1][700/32058]	lr: 2.000e-04, eta: 17 days, 18:18:26, time: 0.497, data_time: 0.008, memory: 18683, enc_loss_cls: 1.3870, enc_loss_kpt: 2.9469, loss_cls: 1.1095, loss_kpt: 3.2462, loss_oks: 3.5257, d0.loss_cls: 1.1238, d0.loss_kpt: 3.2439, d0.loss_oks: 3.5783, d1.loss_cls: 1.1080, d1.loss_kpt: 3.2485, d1.loss_oks: 3.5001, loss_hm: 11.2802, d0.loss_kpt_refine: 3.7003, d0.loss_oks_refine: 5.2863, d1.loss_kpt_refine: 3.7018, d1.loss_oks_refine: 5.2877, loss: 57.2743, grad_norm: 113.1136
+2026-03-20 11:08:11,434 - mmdet - INFO - Epoch [1][750/32058]	lr: 2.000e-04, eta: 17 days, 17:35:50, time: 0.467, data_time: 0.007, memory: 18683, enc_loss_cls: 1.4040, enc_loss_kpt: 3.3369, loss_cls: 1.1448, loss_kpt: 3.7046, loss_oks: 3.1410, d0.loss_cls: 1.1342, d0.loss_kpt: 3.7150, d0.loss_oks: 3.1230, d1.loss_cls: 1.1512, d1.loss_kpt: 3.6956, d1.loss_oks: 3.1557, loss_hm: 11.9219, d0.loss_kpt_refine: 4.2168, d0.loss_oks_refine: 4.7243, d1.loss_kpt_refine: 4.2146, d1.loss_oks_refine: 4.7234, loss: 58.5070, grad_norm: 120.5242
+2026-03-20 11:08:35,385 - mmdet - INFO - Epoch [1][800/32058]	lr: 2.000e-04, eta: 17 days, 17:38:45, time: 0.479, data_time: 0.007, memory: 18683, enc_loss_cls: 1.2540, enc_loss_kpt: 3.5183, loss_cls: 1.0490, loss_kpt: 3.7814, loss_oks: 3.7990, d0.loss_cls: 1.0680, d0.loss_kpt: 3.7594, d0.loss_oks: 3.9039, d1.loss_cls: 1.0364, d1.loss_kpt: 3.7819, d1.loss_oks: 3.7949, loss_hm: 11.3459, d0.loss_kpt_refine: 4.3169, d0.loss_oks_refine: 5.7043, d1.loss_kpt_refine: 4.3409, d1.loss_oks_refine: 5.7630, loss: 62.2174, grad_norm: 251.2322
+2026-03-20 11:08:58,870 - mmdet - INFO - Epoch [1][850/32058]	lr: 2.000e-04, eta: 17 days, 17:11:55, time: 0.470, data_time: 0.007, memory: 18683, enc_loss_cls: 1.3184, enc_loss_kpt: 4.0694, loss_cls: 1.1599, loss_kpt: 4.3355, loss_oks: 4.5966, d0.loss_cls: 1.1510, d0.loss_kpt: 4.3487, d0.loss_oks: 4.5728, d1.loss_cls: 1.1637, d1.loss_kpt: 4.3326, d1.loss_oks: 4.6322, loss_hm: 12.2740, d0.loss_kpt_refine: 4.9484, d0.loss_oks_refine: 6.8312, d1.loss_kpt_refine: 4.9494, d1.loss_oks_refine: 6.8251, loss: 71.5088, grad_norm: 264.1545
+2026-03-20 11:09:21,967 - mmdet - INFO - Epoch [1][900/32058]	lr: 2.000e-04, eta: 17 days, 16:24:58, time: 0.462, data_time: 0.008, memory: 18683, enc_loss_cls: 1.4331, enc_loss_kpt: 3.7562, loss_cls: 1.1148, loss_kpt: 4.2414, loss_oks: 3.9017, d0.loss_cls: 1.1540, d0.loss_kpt: 4.2674, d0.loss_oks: 3.9001, d1.loss_cls: 1.1212, d1.loss_kpt: 4.2368, d1.loss_oks: 3.8971, loss_hm: 11.1820, d0.loss_kpt_refine: 4.7961, d0.loss_oks_refine: 5.7796, d1.loss_kpt_refine: 4.7967, d1.loss_oks_refine: 5.7843, loss: 65.3626, grad_norm: 139.3846
+2026-03-20 11:09:43,972 - mmdet - INFO - Epoch [1][950/32058]	lr: 2.000e-04, eta: 17 days, 14:41:34, time: 0.440, data_time: 0.007, memory: 18683, enc_loss_cls: 1.5028, enc_loss_kpt: 3.1831, loss_cls: 1.1155, loss_kpt: 3.7587, loss_oks: 3.7087, d0.loss_cls: 1.1714, d0.loss_kpt: 3.7411, d0.loss_oks: 3.8068, d1.loss_cls: 1.1135, d1.loss_kpt: 3.7471, d1.loss_oks: 3.7199, loss_hm: 11.1982, d0.loss_kpt_refine: 4.3081, d0.loss_oks_refine: 5.6635, d1.loss_kpt_refine: 4.3131, d1.loss_oks_refine: 5.6830, loss: 61.7344, grad_norm: 149.2440
+2026-03-20 11:10:06,650 - mmdet - INFO - Exp name: petr_r50_16x2_100e_coco_local.py
+2026-03-20 11:10:06,650 - mmdet - INFO - Epoch [1][1000/32058]	lr: 2.000e-04, eta: 17 days, 13:44:23, time: 0.454, data_time: 0.007, memory: 18683, enc_loss_cls: 1.4035, enc_loss_kpt: 2.9762, loss_cls: 1.0667, loss_kpt: 3.3184, loss_oks: 3.0771, d0.loss_cls: 1.1094, d0.loss_kpt: 3.3165, d0.loss_oks: 3.0438, d1.loss_cls: 1.0729, d1.loss_kpt: 3.3248, d1.loss_oks: 3.0739, loss_hm: 10.8518, d0.loss_kpt_refine: 3.7597, d0.loss_oks_refine: 4.6632, d1.loss_kpt_refine: 3.7601, d1.loss_oks_refine: 4.6641, loss: 54.4821, grad_norm: 132.7718
+2026-03-20 11:10:32,038 - mmdet - INFO - Epoch [1][1050/32058]	lr: 2.000e-04, eta: 17 days, 15:10:30, time: 0.508, data_time: 0.008, memory: 18683, enc_loss_cls: 1.4273, enc_loss_kpt: 3.6014, loss_cls: 1.0804, loss_kpt: 3.9106, loss_oks: 3.5084, d0.loss_cls: 1.1104, d0.loss_kpt: 3.9016, d0.loss_oks: 3.5096, d1.loss_cls: 1.0857, d1.loss_kpt: 3.9021, d1.loss_oks: 3.5283, loss_hm: 11.1568, d0.loss_kpt_refine: 4.4422, d0.loss_oks_refine: 5.3722, d1.loss_kpt_refine: 4.4355, d1.loss_oks_refine: 5.3772, loss: 61.3496, grad_norm: 237.7801

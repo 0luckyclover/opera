@@ -1,0 +1,3554 @@
+/home/zbh/miniconda3/envs/PETR/lib/python3.8/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+2026-03-23 15:50:36,364 - mmdet - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: linux
+Python: 3.8.20 (default, Oct  3 2024, 15:24:27) [GCC 11.2.0]
+CUDA available: True
+GPU 0: NVIDIA RTX A6000
+CUDA_HOME: /usr
+NVCC: Cuda compilation tools, release 12.0, V12.0.140
+GCC: gcc (Ubuntu 12.3.0-17ubuntu1) 12.3.0
+PyTorch: 1.13.1+cu117
+PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201402
+  - Intel(R) Math Kernel Library Version 2020.0.0 Product Build 20191122 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v2.6.0 (Git Hash 52b5f107dd9cf10910aaa19cb47f3abf9b349815)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 11.7
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86
+  - CuDNN 8.5
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.7, CUDNN_VERSION=8.5.0, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -fabi-version=11 -Wno-deprecated -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -fopenmp -DNDEBUG -DUSE_KINETO -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -DEDGE_PROFILER_USE_KINETO -O2 -fPIC -Wno-narrowing -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wunused-local-typedefs -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-error=deprecated-declarations -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=redundant-decls -Wno-error=old-style-cast -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=1.13.1, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+TorchVision: 0.14.1+cu117
+OpenCV: 4.13.0
+MMCV: 1.7.2
+MMCV Compiler: GCC 9.3
+MMCV CUDA Compiler: 11.7
+MMDetection: 2.28.2+91d0265
+------------------------------------------------------------
+
+2026-03-23 15:50:38,213 - mmdet - INFO - Distributed training: False
+2026-03-23 15:50:40,127 - mmdet - INFO - Config:
+dataset_type = 'opera.CrowdPoseDataset'
+data_root = '/media/D/datasets/crowdpose/'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+train_pipeline = [
+    dict(type='mmdet.LoadImageFromFile', to_float32=True),
+    dict(
+        type='opera.LoadAnnotations',
+        with_bbox=True,
+        with_keypoint=True,
+        with_area=True),
+    dict(
+        type='mmdet.PhotoMetricDistortion',
+        brightness_delta=32,
+        contrast_range=(0.5, 1.5),
+        saturation_range=(0.5, 1.5),
+        hue_delta=18),
+    dict(
+        type='opera.KeypointRandomAffine',
+        max_rotate_degree=30.0,
+        max_translate_ratio=0.0,
+        scaling_ratio_range=(1.0, 1.0),
+        max_shear_degree=2.0,
+        border_val=[103.53, 116.28, 123.675]),
+    dict(type='opera.RandomFlip', flip_ratio=0.5),
+    dict(
+        type='mmdet.AutoAugment',
+        policies=[[{
+            'type': 'opera.Resize',
+            'img_scale': [(400, 1400), (1400, 1400)],
+            'multiscale_mode': 'range',
+            'keep_ratio': True
+        }],
+                  [{
+                      'type': 'opera.Resize',
+                      'img_scale': [(400, 4200), (500, 4200), (600, 4200)],
+                      'multiscale_mode': 'value',
+                      'keep_ratio': True
+                  }, {
+                      'type': 'opera.RandomCrop',
+                      'crop_type': 'absolute_range',
+                      'crop_size': (384, 600),
+                      'allow_negative_crop': True
+                  }, {
+                      'type': 'opera.Resize',
+                      'img_scale': [(400, 1400), (1400, 1400)],
+                      'multiscale_mode': 'range',
+                      'override': True,
+                      'keep_ratio': True
+                  }]]),
+    dict(
+        type='mmdet.Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='mmdet.Pad', size_divisor=1),
+    dict(
+        type='opera.DefaultFormatBundle',
+        extra_keys=['gt_keypoints', 'gt_areas']),
+    dict(
+        type='mmdet.Collect',
+        keys=['img', 'gt_bboxes', 'gt_labels', 'gt_keypoints', 'gt_areas'])
+]
+test_pipeline = [
+    dict(type='mmdet.LoadImageFromFile'),
+    dict(
+        type='mmdet.MultiScaleFlipAug',
+        img_scale=(1333, 800),
+        flip=False,
+        transforms=[
+            dict(type='mmdet.Resize', keep_ratio=True),
+            dict(type='mmdet.RandomFlip'),
+            dict(
+                type='mmdet.Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='mmdet.Pad', size_divisor=1),
+            dict(type='mmdet.ImageToTensor', keys=['img']),
+            dict(type='mmdet.Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=1,
+    workers_per_gpu=1,
+    train=dict(
+        type='mmdet.ConcatDataset',
+        datasets=[
+            dict(
+                type='opera.CrowdPoseDataset',
+                ann_file=
+                '/media/D/datasets/crowdpose/annotations/mmpose_crowdpose_train.json',
+                img_prefix='/media/D/datasets/crowdpose/images/',
+                pipeline=[
+                    dict(type='mmdet.LoadImageFromFile', to_float32=True),
+                    dict(
+                        type='opera.LoadAnnotations',
+                        with_bbox=True,
+                        with_keypoint=True,
+                        with_area=True),
+                    dict(
+                        type='mmdet.PhotoMetricDistortion',
+                        brightness_delta=32,
+                        contrast_range=(0.5, 1.5),
+                        saturation_range=(0.5, 1.5),
+                        hue_delta=18),
+                    dict(
+                        type='opera.KeypointRandomAffine',
+                        max_rotate_degree=30.0,
+                        max_translate_ratio=0.0,
+                        scaling_ratio_range=(1.0, 1.0),
+                        max_shear_degree=2.0,
+                        border_val=[103.53, 116.28, 123.675]),
+                    dict(type='opera.RandomFlip', flip_ratio=0.5),
+                    dict(
+                        type='mmdet.AutoAugment',
+                        policies=[[{
+                            'type': 'opera.Resize',
+                            'img_scale': [(400, 1400), (1400, 1400)],
+                            'multiscale_mode': 'range',
+                            'keep_ratio': True
+                        }],
+                                  [{
+                                      'type':
+                                      'opera.Resize',
+                                      'img_scale': [(400, 4200), (500, 4200),
+                                                    (600, 4200)],
+                                      'multiscale_mode':
+                                      'value',
+                                      'keep_ratio':
+                                      True
+                                  }, {
+                                      'type': 'opera.RandomCrop',
+                                      'crop_type': 'absolute_range',
+                                      'crop_size': (384, 600),
+                                      'allow_negative_crop': True
+                                  }, {
+                                      'type': 'opera.Resize',
+                                      'img_scale': [(400, 1400), (1400, 1400)],
+                                      'multiscale_mode': 'range',
+                                      'override': True,
+                                      'keep_ratio': True
+                                  }]]),
+                    dict(
+                        type='mmdet.Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='mmdet.Pad', size_divisor=1),
+                    dict(
+                        type='opera.DefaultFormatBundle',
+                        extra_keys=['gt_keypoints', 'gt_areas']),
+                    dict(
+                        type='mmdet.Collect',
+                        keys=[
+                            'img', 'gt_bboxes', 'gt_labels', 'gt_keypoints',
+                            'gt_areas'
+                        ])
+                ]),
+            dict(
+                type='opera.CrowdPoseDataset',
+                ann_file=
+                '/media/D/datasets/crowdpose/annotations/mmpose_crowdpose_val.json',
+                img_prefix='/media/D/datasets/crowdpose/images/',
+                pipeline=[
+                    dict(type='mmdet.LoadImageFromFile', to_float32=True),
+                    dict(
+                        type='opera.LoadAnnotations',
+                        with_bbox=True,
+                        with_keypoint=True,
+                        with_area=True),
+                    dict(
+                        type='mmdet.PhotoMetricDistortion',
+                        brightness_delta=32,
+                        contrast_range=(0.5, 1.5),
+                        saturation_range=(0.5, 1.5),
+                        hue_delta=18),
+                    dict(
+                        type='opera.KeypointRandomAffine',
+                        max_rotate_degree=30.0,
+                        max_translate_ratio=0.0,
+                        scaling_ratio_range=(1.0, 1.0),
+                        max_shear_degree=2.0,
+                        border_val=[103.53, 116.28, 123.675]),
+                    dict(type='opera.RandomFlip', flip_ratio=0.5),
+                    dict(
+                        type='mmdet.AutoAugment',
+                        policies=[[{
+                            'type': 'opera.Resize',
+                            'img_scale': [(400, 1400), (1400, 1400)],
+                            'multiscale_mode': 'range',
+                            'keep_ratio': True
+                        }],
+                                  [{
+                                      'type':
+                                      'opera.Resize',
+                                      'img_scale': [(400, 4200), (500, 4200),
+                                                    (600, 4200)],
+                                      'multiscale_mode':
+                                      'value',
+                                      'keep_ratio':
+                                      True
+                                  }, {
+                                      'type': 'opera.RandomCrop',
+                                      'crop_type': 'absolute_range',
+                                      'crop_size': (384, 600),
+                                      'allow_negative_crop': True
+                                  }, {
+                                      'type': 'opera.Resize',
+                                      'img_scale': [(400, 1400), (1400, 1400)],
+                                      'multiscale_mode': 'range',
+                                      'override': True,
+                                      'keep_ratio': True
+                                  }]]),
+                    dict(
+                        type='mmdet.Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='mmdet.Pad', size_divisor=1),
+                    dict(
+                        type='opera.DefaultFormatBundle',
+                        extra_keys=['gt_keypoints', 'gt_areas']),
+                    dict(
+                        type='mmdet.Collect',
+                        keys=[
+                            'img', 'gt_bboxes', 'gt_labels', 'gt_keypoints',
+                            'gt_areas'
+                        ])
+                ])
+        ]),
+    val=dict(
+        type='opera.CrowdPoseDataset',
+        ann_file=
+        '/media/D/datasets/crowdpose/annotations/mmpose_crowdpose_test.json',
+        img_prefix='/media/D/datasets/crowdpose/images/',
+        pipeline=[
+            dict(type='mmdet.LoadImageFromFile'),
+            dict(
+                type='mmdet.MultiScaleFlipAug',
+                img_scale=(1333, 800),
+                flip=False,
+                transforms=[
+                    dict(type='mmdet.Resize', keep_ratio=True),
+                    dict(type='mmdet.RandomFlip'),
+                    dict(
+                        type='mmdet.Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='mmdet.Pad', size_divisor=1),
+                    dict(type='mmdet.ImageToTensor', keys=['img']),
+                    dict(type='mmdet.Collect', keys=['img'])
+                ])
+        ]),
+    test=dict(
+        type='opera.CrowdPoseDataset',
+        ann_file=
+        '/media/D/datasets/crowdpose/annotations/mmpose_crowdpose_test.json',
+        img_prefix='/media/D/datasets/crowdpose/images/',
+        pipeline=[
+            dict(type='mmdet.LoadImageFromFile'),
+            dict(
+                type='mmdet.MultiScaleFlipAug',
+                img_scale=(1333, 800),
+                flip=False,
+                transforms=[
+                    dict(type='mmdet.Resize', keep_ratio=True),
+                    dict(type='mmdet.RandomFlip'),
+                    dict(
+                        type='mmdet.Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='mmdet.Pad', size_divisor=1),
+                    dict(type='mmdet.ImageToTensor', keys=['img']),
+                    dict(type='mmdet.Collect', keys=['img'])
+                ])
+        ]))
+evaluation = dict(interval=1, metric='keypoints')
+checkpoint_config = dict(interval=1, max_keep_ckpts=20)
+log_config = dict(interval=50, hooks=[dict(type='TextLoggerHook')])
+custom_hooks = [dict(type='NumClassCheckHook')]
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+opencv_num_threads = 0
+mp_start_method = 'fork'
+auto_scale_lr = dict(enable=False, base_batch_size=16)
+pretrained = None
+model = dict(
+    type='opera.PETR',
+    backbone=dict(
+        type='mmdet.SwinTransformer',
+        embed_dims=192,
+        depths=[2, 2, 18, 2],
+        num_heads=[6, 12, 24, 48],
+        window_size=7,
+        mlp_ratio=4,
+        qkv_bias=True,
+        qk_scale=None,
+        drop_rate=0.0,
+        attn_drop_rate=0.0,
+        drop_path_rate=0.3,
+        patch_norm=True,
+        out_indices=(1, 2, 3),
+        with_cp=False,
+        init_cfg=None),
+    neck=dict(
+        type='mmdet.ChannelMapper',
+        in_channels=[384, 768, 1536],
+        kernel_size=1,
+        out_channels=256,
+        act_cfg=None,
+        norm_cfg=dict(type='GN', num_groups=32),
+        num_outs=4),
+    bbox_head=dict(
+        type='opera.PETRHead',
+        num_query=300,
+        num_keypoints=14,
+        num_classes=1,
+        in_channels=2048,
+        sync_cls_avg_factor=True,
+        with_kpt_refine=True,
+        as_two_stage=True,
+        transformer=dict(
+            type='opera.PETRTransformer',
+            num_keypoints=14,
+            encoder=dict(
+                type='mmcv.DetrTransformerEncoder',
+                num_layers=6,
+                transformerlayers=dict(
+                    type='mmcv.BaseTransformerLayer',
+                    attn_cfgs=dict(
+                        type='mmcv.MultiScaleDeformableAttention',
+                        embed_dims=256),
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'ffn', 'norm'))),
+            decoder=dict(
+                type='opera.PetrTransformerDecoder',
+                num_layers=6,
+                num_keypoints=14,
+                return_intermediate=True,
+                transformerlayers=dict(
+                    type='mmcv.DetrTransformerDecoderLayer',
+                    attn_cfgs=[
+                        dict(
+                            type='mmcv.MultiheadAttention',
+                            embed_dims=256,
+                            num_heads=8,
+                            dropout=0.1),
+                        dict(
+                            type='opera.MultiScaleDeformablePoseAttention',
+                            embed_dims=256,
+                            num_points=14)
+                    ],
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'cross_attn', 'norm',
+                                     'ffn', 'norm'))),
+            hm_encoder=dict(
+                type='mmcv.DetrTransformerEncoder',
+                num_layers=1,
+                transformerlayers=dict(
+                    type='mmcv.BaseTransformerLayer',
+                    attn_cfgs=dict(
+                        type='mmcv.MultiScaleDeformableAttention',
+                        embed_dims=256,
+                        num_levels=1),
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'ffn', 'norm'))),
+            refine_decoder=dict(
+                type='mmcv.DeformableDetrTransformerDecoder',
+                num_layers=3,
+                return_intermediate=True,
+                transformerlayers=dict(
+                    type='mmcv.DetrTransformerDecoderLayer',
+                    attn_cfgs=[
+                        dict(
+                            type='mmcv.MultiheadAttention',
+                            embed_dims=256,
+                            num_heads=8,
+                            dropout=0.1),
+                        dict(
+                            type='mmcv.MultiScaleDeformableAttention',
+                            embed_dims=256,
+                            im2col_step=128)
+                    ],
+                    feedforward_channels=1024,
+                    ffn_dropout=0.1,
+                    operation_order=('self_attn', 'norm', 'cross_attn', 'norm',
+                                     'ffn', 'norm')))),
+        positional_encoding=dict(
+            type='mmcv.SinePositionalEncoding',
+            num_feats=128,
+            normalize=True,
+            offset=-0.5),
+        loss_cls=dict(
+            type='mmdet.FocalLoss',
+            use_sigmoid=True,
+            gamma=2.0,
+            alpha=0.25,
+            loss_weight=2.0),
+        loss_kpt=dict(type='mmdet.L1Loss', loss_weight=70.0),
+        loss_kpt_rpn=dict(type='mmdet.L1Loss', loss_weight=70.0),
+        loss_oks=dict(type='opera.OKSLoss', loss_weight=2.0, num_keypoints=14),
+        loss_hm=dict(type='opera.CenterFocalLoss', loss_weight=4.0),
+        loss_kpt_refine=dict(type='mmdet.L1Loss', loss_weight=80.0),
+        loss_oks_refine=dict(
+            type='opera.OKSLoss', loss_weight=3.0, num_keypoints=14)),
+    train_cfg=dict(
+        assigner=dict(
+            type='opera.PoseHungarianAssigner',
+            cls_cost=dict(type='mmdet.FocalLossCost', weight=2.0),
+            kpt_cost=dict(type='opera.KptL1Cost', weight=70.0),
+            oks_cost=dict(type='opera.OksCost', weight=7.0,
+                          num_keypoints=14))),
+    test_cfg=dict(max_per_img=100))
+optimizer = dict(
+    type='AdamW',
+    lr=0.0001,
+    weight_decay=0.0001,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            backbone=dict(lr_mult=0.1),
+            sampling_offsets=dict(lr_mult=0.1),
+            reference_points=dict(lr_mult=0.1))))
+optimizer_config = dict(grad_clip=dict(max_norm=0.1, norm_type=2))
+lr_config = dict(policy='step', step=[80])
+runner = dict(type='EpochBasedRunner', max_epochs=100)
+work_dir = 'work_dirs/petr_swin-l_crowdpose_local_nopretrain'
+auto_resume = False
+gpu_ids = [0]
+
+2026-03-23 15:50:40,127 - mmdet - INFO - Set random seed to 124276861, deterministic: False
+2026-03-23 15:50:41,847 - mmdet - WARNING - No pre-trained weights for SwinTransformer, training start from scratch
+2026-03-23 15:50:43,417 - mmcv - INFO - initialize ChannelMapper with init_cfg {'type': 'Xavier', 'layer': 'Conv2d', 'distribution': 'uniform'}
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.patch_embed.projection.weight - torch.Size([192, 3, 4, 4]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.patch_embed.projection.bias - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.patch_embed.norm.weight - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.patch_embed.norm.bias - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.norm1.weight - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.norm1.bias - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.attn.w_msa.relative_position_bias_table - torch.Size([169, 6]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.attn.w_msa.qkv.weight - torch.Size([576, 192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.attn.w_msa.qkv.bias - torch.Size([576]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.attn.w_msa.proj.weight - torch.Size([192, 192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.attn.w_msa.proj.bias - torch.Size([192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.norm2.weight - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.norm2.bias - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.ffn.layers.0.0.weight - torch.Size([768, 192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.ffn.layers.0.0.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.ffn.layers.1.weight - torch.Size([192, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,602 - mmcv - INFO - 
+backbone.stages.0.blocks.0.ffn.layers.1.bias - torch.Size([192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.norm1.weight - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.norm1.bias - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.attn.w_msa.relative_position_bias_table - torch.Size([169, 6]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.attn.w_msa.qkv.weight - torch.Size([576, 192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.attn.w_msa.qkv.bias - torch.Size([576]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.attn.w_msa.proj.weight - torch.Size([192, 192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.attn.w_msa.proj.bias - torch.Size([192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.norm2.weight - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.norm2.bias - torch.Size([192]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.ffn.layers.0.0.weight - torch.Size([768, 192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.ffn.layers.0.0.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.ffn.layers.1.weight - torch.Size([192, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.blocks.1.ffn.layers.1.bias - torch.Size([192]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.downsample.norm.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.downsample.norm.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.0.downsample.reduction.weight - torch.Size([384, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.1.blocks.0.norm1.weight - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.1.blocks.0.norm1.bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.1.blocks.0.attn.w_msa.relative_position_bias_table - torch.Size([169, 12]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.1.blocks.0.attn.w_msa.qkv.weight - torch.Size([1152, 384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.1.blocks.0.attn.w_msa.qkv.bias - torch.Size([1152]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.1.blocks.0.attn.w_msa.proj.weight - torch.Size([384, 384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,603 - mmcv - INFO - 
+backbone.stages.1.blocks.0.attn.w_msa.proj.bias - torch.Size([384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.0.norm2.weight - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.0.norm2.bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.0.ffn.layers.0.0.weight - torch.Size([1536, 384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.0.ffn.layers.0.0.bias - torch.Size([1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.0.ffn.layers.1.weight - torch.Size([384, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.0.ffn.layers.1.bias - torch.Size([384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.norm1.weight - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.norm1.bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.attn.w_msa.relative_position_bias_table - torch.Size([169, 12]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.attn.w_msa.qkv.weight - torch.Size([1152, 384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.attn.w_msa.qkv.bias - torch.Size([1152]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.attn.w_msa.proj.weight - torch.Size([384, 384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.attn.w_msa.proj.bias - torch.Size([384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.norm2.weight - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.norm2.bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.ffn.layers.0.0.weight - torch.Size([1536, 384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.ffn.layers.0.0.bias - torch.Size([1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.ffn.layers.1.weight - torch.Size([384, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.blocks.1.ffn.layers.1.bias - torch.Size([384]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.downsample.norm.weight - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.downsample.norm.bias - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.1.downsample.reduction.weight - torch.Size([768, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.2.blocks.0.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,604 - mmcv - INFO - 
+backbone.stages.2.blocks.0.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.0.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.1.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,605 - mmcv - INFO - 
+backbone.stages.2.blocks.2.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.2.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,606 - mmcv - INFO - 
+backbone.stages.2.blocks.3.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.4.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,607 - mmcv - INFO - 
+backbone.stages.2.blocks.5.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.5.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.5.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.6.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,608 - mmcv - INFO - 
+backbone.stages.2.blocks.7.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.7.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.8.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.9.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.10.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.10.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,609 - mmcv - INFO - 
+backbone.stages.2.blocks.10.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.10.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.11.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,610 - mmcv - INFO - 
+backbone.stages.2.blocks.12.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.12.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.12.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.12.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.12.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.12.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.13.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,611 - mmcv - INFO - 
+backbone.stages.2.blocks.14.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.14.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.14.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.15.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.16.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.17.norm1.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,612 - mmcv - INFO - 
+backbone.stages.2.blocks.17.norm1.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.attn.w_msa.relative_position_bias_table - torch.Size([169, 24]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.attn.w_msa.qkv.weight - torch.Size([2304, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.attn.w_msa.qkv.bias - torch.Size([2304]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.attn.w_msa.proj.weight - torch.Size([768, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.attn.w_msa.proj.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.ffn.layers.0.0.weight - torch.Size([3072, 768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.ffn.layers.0.0.bias - torch.Size([3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.ffn.layers.1.weight - torch.Size([768, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.blocks.17.ffn.layers.1.bias - torch.Size([768]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.downsample.norm.weight - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.downsample.norm.bias - torch.Size([3072]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.2.downsample.reduction.weight - torch.Size([1536, 3072]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.norm1.weight - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.norm1.bias - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.attn.w_msa.relative_position_bias_table - torch.Size([169, 48]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.attn.w_msa.qkv.weight - torch.Size([4608, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.attn.w_msa.qkv.bias - torch.Size([4608]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.attn.w_msa.proj.weight - torch.Size([1536, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.attn.w_msa.proj.bias - torch.Size([1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.norm2.weight - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.norm2.bias - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.ffn.layers.0.0.weight - torch.Size([6144, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.ffn.layers.0.0.bias - torch.Size([6144]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.ffn.layers.1.weight - torch.Size([1536, 6144]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.0.ffn.layers.1.bias - torch.Size([1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,613 - mmcv - INFO - 
+backbone.stages.3.blocks.1.norm1.weight - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.norm1.bias - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.attn.w_msa.relative_position_bias_table - torch.Size([169, 48]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.attn.w_msa.qkv.weight - torch.Size([4608, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.attn.w_msa.qkv.bias - torch.Size([4608]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.attn.w_msa.proj.weight - torch.Size([1536, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.attn.w_msa.proj.bias - torch.Size([1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.norm2.weight - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.norm2.bias - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.ffn.layers.0.0.weight - torch.Size([6144, 1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.ffn.layers.0.0.bias - torch.Size([6144]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.ffn.layers.1.weight - torch.Size([1536, 6144]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.stages.3.blocks.1.ffn.layers.1.bias - torch.Size([1536]): 
+Initialized by user-defined `init_weights` in SwinTransformer  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.norm1.weight - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.norm1.bias - torch.Size([384]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.norm2.weight - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.norm2.bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.norm3.weight - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+backbone.norm3.bias - torch.Size([1536]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.0.conv.weight - torch.Size([256, 384, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.0.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.0.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.1.conv.weight - torch.Size([256, 768, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.1.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.1.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.2.conv.weight - torch.Size([256, 1536, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.2.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.convs.2.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.extra_convs.0.conv.weight - torch.Size([256, 1536, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+ 
+2026-03-23 15:50:43,614 - mmcv - INFO - 
+neck.extra_convs.0.gn.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+neck.extra_convs.0.gn.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.level_embeds - torch.Size([4, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,615 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.2.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,616 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.3.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.4.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,617 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.encoder.layers.5.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.sampling_offsets.weight - torch.Size([896, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.sampling_offsets.bias - torch.Size([896]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.attention_weights.weight - torch.Size([448, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.attention_weights.bias - torch.Size([448]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.0.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.sampling_offsets.weight - torch.Size([896, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.sampling_offsets.bias - torch.Size([896]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,618 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.attention_weights.weight - torch.Size([448, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.attention_weights.bias - torch.Size([448]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.1.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.sampling_offsets.weight - torch.Size([896, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.sampling_offsets.bias - torch.Size([896]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.attention_weights.weight - torch.Size([448, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.attention_weights.bias - torch.Size([448]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,619 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.2.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.sampling_offsets.weight - torch.Size([896, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.sampling_offsets.bias - torch.Size([896]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.attention_weights.weight - torch.Size([448, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.attention_weights.bias - torch.Size([448]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.3.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.sampling_offsets.weight - torch.Size([896, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,620 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.sampling_offsets.bias - torch.Size([896]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.attention_weights.weight - torch.Size([448, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.attention_weights.bias - torch.Size([448]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.4.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.sampling_offsets.weight - torch.Size([896, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.sampling_offsets.bias - torch.Size([896]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.attention_weights.weight - torch.Size([448, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.attention_weights.bias - torch.Size([448]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,621 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.decoder.layers.5.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.enc_output.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.enc_output.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.enc_output_norm.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.enc_output_norm.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.refine_query_embedding.weight - torch.Size([14, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.sampling_offsets.weight - torch.Size([64, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.sampling_offsets.bias - torch.Size([64]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.attention_weights.weight - torch.Size([32, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.attention_weights.bias - torch.Size([32]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.attentions.0.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.hm_encoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,622 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.0.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,623 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.1.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.0.attn.in_proj_weight - torch.Size([768, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.0.attn.in_proj_bias - torch.Size([768]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.0.attn.out_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.0.attn.out_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.sampling_offsets.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.sampling_offsets.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.attention_weights.weight - torch.Size([128, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.attention_weights.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.value_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.value_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.output_proj.weight - torch.Size([256, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.attentions.1.output_proj.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.ffns.0.layers.0.0.weight - torch.Size([1024, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.ffns.0.layers.0.0.bias - torch.Size([1024]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.ffns.0.layers.1.weight - torch.Size([256, 1024]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.ffns.0.layers.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.norms.0.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.norms.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.norms.1.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.norms.1.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.norms.2.weight - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.transformer.refine_decoder.layers.2.norms.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.cls_branches.0.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.cls_branches.0.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.cls_branches.1.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.cls_branches.1.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,624 - mmcv - INFO - 
+bbox_head.cls_branches.2.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.2.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.3.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.3.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.4.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.4.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.5.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.5.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.6.weight - torch.Size([1, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.cls_branches.6.bias - torch.Size([1]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.6.weight - torch.Size([28, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.0.6.bias - torch.Size([28]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.6.weight - torch.Size([28, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.1.6.bias - torch.Size([28]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.2.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.2.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,625 - mmcv - INFO - 
+bbox_head.kpt_branches.2.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.2.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.2.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.2.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.2.6.weight - torch.Size([28, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.2.6.bias - torch.Size([28]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.6.weight - torch.Size([28, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.3.6.bias - torch.Size([28]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.6.weight - torch.Size([28, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.4.6.bias - torch.Size([28]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.6.weight - torch.Size([28, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,626 - mmcv - INFO - 
+bbox_head.kpt_branches.5.6.bias - torch.Size([28]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.0.weight - torch.Size([512, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.0.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.2.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.2.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.4.weight - torch.Size([512, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.4.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.6.weight - torch.Size([28, 512]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.kpt_branches.6.6.bias - torch.Size([28]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.query_embedding.weight - torch.Size([300, 512]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.2.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.4.weight - torch.Size([2, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.0.4.bias - torch.Size([2]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.2.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.4.weight - torch.Size([2, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.1.4.bias - torch.Size([2]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.2.0.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.2.0.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.2.2.weight - torch.Size([256, 256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.2.2.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of PETR  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.2.4.weight - torch.Size([2, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.refine_kpt_branches.2.4.bias - torch.Size([2]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,627 - mmcv - INFO - 
+bbox_head.fc_hm.weight - torch.Size([14, 256]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:43,628 - mmcv - INFO - 
+bbox_head.fc_hm.bias - torch.Size([14]): 
+Initialized by user-defined `init_weights` in PETRHead  
+ 
+2026-03-23 15:50:49,425 - mmdet - INFO - Automatic scaling of learning rate (LR) has been disabled.
+2026-03-23 15:50:49,949 - mmdet - INFO - Start running, host: zbh@mirukj, work_dir: /home/zbh/opera/work_dirs/petr_swin-l_crowdpose_local_nopretrain
+2026-03-23 15:50:49,950 - mmdet - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) StepLrUpdaterHook                  
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) StepLrUpdaterHook                  
+(NORMAL      ) NumClassCheckHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) StepLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) OptimizerHook                      
+(NORMAL      ) CheckpointHook                     
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) NumClassCheckHook                  
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+2026-03-23 15:50:49,950 - mmdet - INFO - workflow: [('train', 1)], max: 100 epochs
+2026-03-23 15:50:49,950 - mmdet - INFO - Checkpoints will be saved to /home/zbh/opera/work_dirs/petr_swin-l_crowdpose_local_nopretrain by HardDiskBackend.
+loading annotations into memory...
+Done (t=0.45s)
+creating index...
+index created!
+loading annotations into memory...
+Done (t=0.09s)
+creating index...
+index created!
+loading annotations into memory...
+Done (t=0.39s)
+creating index...
+index created!
+/home/zbh/miniconda3/envs/PETR/lib/python3.8/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3190.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/zbh/opera/opera/core/keypoint/transforms.py:78: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than tensor.new_tensor(sourceTensor).
+  gaussian = heatmap.new_tensor(gaussian)
+2026-03-23 15:53:31,147 - mmdet - INFO - Epoch [1][50/12000]	lr: 1.000e-05, eta: 44 days, 18:31:38, time: 3.224, data_time: 0.048, memory: 20810, enc_loss_cls: 1.8382, enc_loss_kpt: 6.6899, loss_cls: 1.2169, loss_kpt: 7.5155, loss_oks: 3.5771, d0.loss_cls: 1.1527, d0.loss_kpt: 7.2540, d0.loss_oks: 3.2142, d1.loss_cls: 1.2027, d1.loss_kpt: 7.3336, d1.loss_oks: 3.3882, d2.loss_cls: 1.1886, d2.loss_kpt: 7.3968, d2.loss_oks: 3.5326, d3.loss_cls: 1.1940, d3.loss_kpt: 7.4325, d3.loss_oks: 3.5134, d4.loss_cls: 1.2019, d4.loss_kpt: 7.4791, d4.loss_oks: 3.5394, loss_hm: 15.7003, d0.loss_kpt_refine: 8.5889, d0.loss_oks_refine: 5.3639, d1.loss_kpt_refine: 8.5905, d1.loss_oks_refine: 5.3603, d2.loss_kpt_refine: 8.5938, d2.loss_oks_refine: 5.3561, loss: 138.4150, grad_norm: 115.7241
+2026-03-23 15:56:03,747 - mmdet - INFO - Epoch [1][100/12000]	lr: 1.000e-05, eta: 43 days, 13:51:23, time: 3.052, data_time: 0.005, memory: 21250, enc_loss_cls: 1.8936, enc_loss_kpt: 4.6680, loss_cls: 1.1168, loss_kpt: 5.3616, loss_oks: 2.6621, d0.loss_cls: 1.1501, d0.loss_kpt: 5.3133, d0.loss_oks: 2.6759, d1.loss_cls: 1.1109, d1.loss_kpt: 5.3231, d1.loss_oks: 2.6482, d2.loss_cls: 1.1351, d2.loss_kpt: 5.3379, d2.loss_oks: 2.6446, d3.loss_cls: 1.1289, d3.loss_kpt: 5.3446, d3.loss_oks: 2.6648, d4.loss_cls: 1.1257, d4.loss_kpt: 5.3604, d4.loss_oks: 2.6495, loss_hm: 15.2924, d0.loss_kpt_refine: 6.1318, d0.loss_oks_refine: 3.9940, d1.loss_kpt_refine: 6.1352, d1.loss_oks_refine: 3.9949, d2.loss_kpt_refine: 6.1387, d2.loss_oks_refine: 3.9963, loss: 106.9983, grad_norm: 75.2734
+2026-03-23 15:58:40,967 - mmdet - INFO - Epoch [1][150/12000]	lr: 1.000e-05, eta: 43 days, 14:32:01, time: 3.144, data_time: 0.005, memory: 23324, enc_loss_cls: 1.9291, enc_loss_kpt: 5.2662, loss_cls: 1.1284, loss_kpt: 5.9407, loss_oks: 2.8250, d0.loss_cls: 1.1059, d0.loss_kpt: 5.9015, d0.loss_oks: 2.8641, d1.loss_cls: 1.1222, d1.loss_kpt: 5.9068, d1.loss_oks: 2.8278, d2.loss_cls: 1.1110, d2.loss_kpt: 5.9152, d2.loss_oks: 2.8770, d3.loss_cls: 1.1271, d3.loss_kpt: 5.9270, d3.loss_oks: 2.8607, d4.loss_cls: 1.1341, d4.loss_kpt: 5.9466, d4.loss_oks: 2.8078, loss_hm: 14.1738, d0.loss_kpt_refine: 6.7965, d0.loss_oks_refine: 4.2212, d1.loss_kpt_refine: 6.7958, d1.loss_oks_refine: 4.2105, d2.loss_kpt_refine: 6.7943, d2.loss_oks_refine: 4.2048, loss: 113.7210, grad_norm: 60.8015
+2026-03-23 16:01:16,718 - mmdet - INFO - Epoch [1][200/12000]	lr: 1.000e-05, eta: 43 days, 12:24:34, time: 3.115, data_time: 0.005, memory: 23324, enc_loss_cls: 1.7705, enc_loss_kpt: 4.7853, loss_cls: 1.1649, loss_kpt: 5.4133, loss_oks: 2.1109, d0.loss_cls: 1.1944, d0.loss_kpt: 5.4250, d0.loss_oks: 2.1699, d1.loss_cls: 1.1715, d1.loss_kpt: 5.4022, d1.loss_oks: 2.1439, d2.loss_cls: 1.1666, d2.loss_kpt: 5.4023, d2.loss_oks: 2.1343, d3.loss_cls: 1.1638, d3.loss_kpt: 5.4076, d3.loss_oks: 2.1664, d4.loss_cls: 1.1513, d4.loss_kpt: 5.4086, d4.loss_oks: 2.1213, loss_hm: 14.1350, d0.loss_kpt_refine: 6.1930, d0.loss_oks_refine: 3.1687, d1.loss_kpt_refine: 6.2021, d1.loss_oks_refine: 3.1750, d2.loss_kpt_refine: 6.2109, d2.loss_oks_refine: 3.1769, loss: 101.1357, grad_norm: 59.7329
+2026-03-23 16:03:57,737 - mmdet - INFO - Epoch [1][250/12000]	lr: 1.000e-05, eta: 43 days, 18:08:48, time: 3.220, data_time: 0.005, memory: 23324, enc_loss_cls: 1.9227, enc_loss_kpt: 4.0567, loss_cls: 1.1736, loss_kpt: 5.3785, loss_oks: 2.3718, d0.loss_cls: 1.1906, d0.loss_kpt: 5.3143, d0.loss_oks: 2.4032, d1.loss_cls: 1.1768, d1.loss_kpt: 5.3249, d1.loss_oks: 2.3863, d2.loss_cls: 1.1732, d2.loss_kpt: 5.3361, d2.loss_oks: 2.3826, d3.loss_cls: 1.1665, d3.loss_kpt: 5.3526, d3.loss_oks: 2.3695, d4.loss_cls: 1.1766, d4.loss_kpt: 5.3677, d4.loss_oks: 2.3695, loss_hm: 14.8606, d0.loss_kpt_refine: 6.1487, d0.loss_oks_refine: 3.5593, d1.loss_kpt_refine: 6.1524, d1.loss_oks_refine: 3.5639, d2.loss_kpt_refine: 6.1629, d2.loss_oks_refine: 3.5747, loss: 103.4160, grad_norm: 64.3982
+2026-03-23 16:06:31,639 - mmdet - INFO - Epoch [1][300/12000]	lr: 1.000e-05, eta: 43 days, 14:02:42, time: 3.078, data_time: 0.005, memory: 23324, enc_loss_cls: 1.8285, enc_loss_kpt: 4.3069, loss_cls: 1.1426, loss_kpt: 5.5068, loss_oks: 2.9338, d0.loss_cls: 1.1389, d0.loss_kpt: 5.4773, d0.loss_oks: 2.9168, d1.loss_cls: 1.1397, d1.loss_kpt: 5.4843, d1.loss_oks: 2.9277, d2.loss_cls: 1.1435, d2.loss_kpt: 5.4876, d2.loss_oks: 2.9159, d3.loss_cls: 1.1470, d3.loss_kpt: 5.4947, d3.loss_oks: 2.9058, d4.loss_cls: 1.1483, d4.loss_kpt: 5.4954, d4.loss_oks: 2.9354, loss_hm: 13.9308, d0.loss_kpt_refine: 6.2954, d0.loss_oks_refine: 4.4070, d1.loss_kpt_refine: 6.2997, d1.loss_oks_refine: 4.4089, d2.loss_kpt_refine: 6.3028, d2.loss_oks_refine: 4.4104, loss: 109.5320, grad_norm: 54.1863
+2026-03-23 16:08:57,556 - mmdet - INFO - Epoch [1][350/12000]	lr: 1.000e-05, eta: 43 days, 3:29:42, time: 2.918, data_time: 0.005, memory: 23324, enc_loss_cls: 1.7266, enc_loss_kpt: 3.8256, loss_cls: 1.1201, loss_kpt: 4.5371, loss_oks: 2.3039, d0.loss_cls: 1.1233, d0.loss_kpt: 4.5272, d0.loss_oks: 2.2897, d1.loss_cls: 1.1285, d1.loss_kpt: 4.5289, d1.loss_oks: 2.3040, d2.loss_cls: 1.1416, d2.loss_kpt: 4.5270, d2.loss_oks: 2.3091, d3.loss_cls: 1.1377, d3.loss_kpt: 4.5302, d3.loss_oks: 2.3102, d4.loss_cls: 1.1220, d4.loss_kpt: 4.5308, d4.loss_oks: 2.3110, loss_hm: 14.3025, d0.loss_kpt_refine: 5.1884, d0.loss_oks_refine: 3.4741, d1.loss_kpt_refine: 5.1942, d1.loss_oks_refine: 3.4911, d2.loss_kpt_refine: 5.2000, d2.loss_oks_refine: 3.5037, loss: 93.6885, grad_norm: 67.4276
+2026-03-23 16:11:33,942 - mmdet - INFO - Epoch [1][400/12000]	lr: 1.000e-05, eta: 43 days, 4:18:13, time: 3.128, data_time: 0.005, memory: 24363, enc_loss_cls: 1.6874, enc_loss_kpt: 4.4084, loss_cls: 1.1381, loss_kpt: 5.2911, loss_oks: 2.5535, d0.loss_cls: 1.1457, d0.loss_kpt: 5.2842, d0.loss_oks: 2.4980, d1.loss_cls: 1.1365, d1.loss_kpt: 5.2847, d1.loss_oks: 2.4951, d2.loss_cls: 1.1342, d2.loss_kpt: 5.2865, d2.loss_oks: 2.5001, d3.loss_cls: 1.1307, d3.loss_kpt: 5.2936, d3.loss_oks: 2.4844, d4.loss_cls: 1.1205, d4.loss_kpt: 5.2858, d4.loss_oks: 2.5103, loss_hm: 13.5496, d0.loss_kpt_refine: 6.0495, d0.loss_oks_refine: 3.8329, d1.loss_kpt_refine: 6.0568, d1.loss_oks_refine: 3.8376, d2.loss_kpt_refine: 6.0626, d2.loss_oks_refine: 3.8390, loss: 102.8967, grad_norm: 63.9597
